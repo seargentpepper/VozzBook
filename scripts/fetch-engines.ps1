@@ -21,6 +21,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $ProgressPreference = "SilentlyContinue"
 
 $RepoRoot = Split-Path -Parent $PSScriptRoot
@@ -55,7 +56,18 @@ function Assert-Sha256FromSumFile {
     }
 
     $expectedHash = ($matchLine -replace "^\s*([0-9a-fA-F]{64}).*$", '$1').ToUpperInvariant()
-    $actualHash = (Get-FileHash -LiteralPath $FilePath -Algorithm SHA256).Hash.ToUpperInvariant()
+    $sha256 = [System.Security.Cryptography.SHA256]::Create()
+    try {
+        $stream = [System.IO.File]::OpenRead($FilePath)
+        try {
+            $hashBytes = $sha256.ComputeHash($stream)
+        } finally {
+            $stream.Dispose()
+        }
+    } finally {
+        $sha256.Dispose()
+    }
+    $actualHash = ([System.BitConverter]::ToString($hashBytes) -replace '-', '').ToUpperInvariant()
 
     if ($actualHash -ne $expectedHash) {
         throw "Checksum SHA-256 invalido para '$AssetName'. Esperado: $expectedHash | Obtenido: $actualHash"

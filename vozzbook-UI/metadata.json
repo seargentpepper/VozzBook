@@ -1,6 +1,0 @@
-{
-  "name": "VozzBook Studio",
-  "description": "Mesa de trabajo de escritorio para preparar audiolibros .mka limpios desde YouTube con edición de capítulos, segmentos a omitir y portada 1:1.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="es" data-lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VozzBook — Audiolibros .mka limpios desde YouTube</title>
+    <meta
+      name="description"
+      content="VozzBook Suite transforma conferencias, ensayos y charlas largas de YouTube en archivos .mka (Opus) ligeros, sin anuncios, con capítulos jerárquicos y portada 1:1."
+    />
+    <meta property="og:title" content="VozzBook — Audiolibros .mka limpios desde YouTube" />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./site.css" />
+  </head>
+  <body>
+    <!-- =========================================================
+         HEADER COMPARTIDO (Editable directamente en HTML)
+         ========================================================= -->
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="./index.html" class="wordmark">VozzBook</a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#why">
+            <span data-i18n="es">Por qué existe</span>
+            <span data-i18n="en">Why it exists</span>
+          </a>
+          <a href="#how">
+            <span data-i18n="es">Cómo opera</span>
+            <span data-i18n="en">How it works</span>
+          </a>
+          <a href="#value">
+            <span data-i18n="es">Qué aporta</span>
+            <span data-i18n="en">Everyday value</span>
+          </a>
+          <a href="./mka-format.html">
+            <span data-i18n="es">Contrato .mka v1.0</span>
+            <span data-i18n="en">.mka v1.0 Spec</span>
+          </a>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="lang-switch" role="group" aria-label="Language selector">
+            <button type="button" class="lang-btn" data-set-lang="es" aria-pressed="true">ES</button>
+            <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+          </div>
+
+          <button type="button" class="icon-btn" data-toggle-theme aria-label="Toggle theme">
+            <svg data-theme-icon="light" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg data-theme-icon="dark" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
+
+          <a
+            href="https://github.com/seargentpepper/VozzBook"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-sm btn-github hide-mobile"
+          >
+            <span>GitHub</span>
+          </a>
+
+          <button type="button" class="icon-btn mobile-toggle" data-mobile-toggle aria-label="Menu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" data-mobile-drawer>
+        <a href="#why"><span data-i18n="es">Por qué existe</span><span data-i18n="en">Why it exists</span></a>
+        <a href="#how"><span data-i18n="es">Cómo opera</span><span data-i18n="en">How it works</span></a>
+        <a href="#value"><span data-i18n="es">Qué aporta</span><span data-i18n="en">Everyday value</span></a>
+        <a href="./mka-format.html"><span data-i18n="es">Contrato .mka v1.0</span><span data-i18n="en">.mka v1.0 Spec</span></a>
+        <a href="https://github.com/seargentpepper/VozzBook" target="_blank" rel="noopener noreferrer">GitHub · seargentpepper/VozzBook</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- =========================================================
+           HERO + SIMULADOR INTERACTIVO RAW -> BAKED
+           ========================================================= -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <p class="eyebrow">
+              <span data-i18n="es">Aplicación de escritorio en Rust y Tauri v2 · Formato abierto .mka v1.0</span>
+              <span data-i18n="en">Native desktop app in Rust &amp; Tauri v2 · Open .mka v1.0 format</span>
+            </p>
+
+            <h1>
+              <span data-i18n="es">Convierte audio largo de YouTube en audiolibros propios, limpios y eternos.</span>
+              <span data-i18n="en">Turn long-form YouTube audio into clean, structured audiobooks you actually own.</span>
+            </h1>
+
+            <p class="lead">
+              <span data-i18n="es">
+                VozzBook Suite es una mesa de trabajo local para transformar conferencias, ensayos y entrevistas largas en archivos <code>.mka</code> (Opus) ligeros, con capítulos y subcapítulos precisos, portada cuadrada 1:1 y recortes suaves sin anuncios ni pausas molestas.
+              </span>
+              <span data-i18n="en">
+                VozzBook Suite is a local desktop workbench that turns lectures, essays, and deep interviews into lightweight <code>.mka</code> (Opus) audiobooks—complete with nested chapters, 1:1 cover artwork, and smooth ad-free cuts.
+              </span>
+            </p>
+
+            <div class="hero-actions">
+              <a
+                href="https://github.com/seargentpepper/VozzBook"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                <span data-i18n="es">Ver proyecto en GitHub</span>
+                <span data-i18n="en">View on GitHub</span>
+              </a>
+              <a href="./mka-format.html" class="btn btn-secondary">
+                <span data-i18n="es">Leer contrato .mka v1.0 →</span>
+                <span data-i18n="en">Read .mka v1.0 spec →</span>
+              </a>
+            </div>
+
+            <div class="hero-meta">
+              <span>
+                <span data-i18n="es">100% local, sin cuentas ni nube</span>
+                <span data-i18n="en">100% local, no cloud accounts</span>
+              </span>
+              <span aria-hidden="true">·</span>
+              <span class="mono tabular">
+                <span data-i18n="es">~28 MB / hora en Opus</span>
+                <span data-i18n="en">~28 MB / hour in Opus</span>
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>
+                <span data-i18n="es">Compatible con VLC, mpv y reproductores dedicados</span>
+                <span data-i18n="en">Plays in VLC, mpv &amp; dedicated players</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Simulador interactivo raw -> baked (manejado por site.js) -->
+          <aside id="raw-baked-simulator" class="workbench-card" aria-label="Interactive raw to baked timeline preview">
+            <div class="workbench-chrome">
+              <span>
+                <span data-i18n="es">Simulador interactivo · raw → baked</span>
+                <span data-i18n="en">Interactive preview · raw → baked</span>
+              </span>
+              <span class="mono">hermes-trismegisto.mka</span>
+            </div>
+
+            <div class="workbench-body">
+              <div class="cover-row">
+                <div class="cover-meta">
+                  <div class="cover-thumb">
+                    <svg viewBox="0 0 1280 720" role="img" aria-label="Hermes Trismegisto artwork">
+                      <defs>
+                        <linearGradient id="hermes-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#221C16" />
+                          <stop offset="52%" stop-color="#332920" />
+                          <stop offset="100%" stop-color="#17130F" />
+                        </linearGradient>
+                      </defs>
+                      <rect width="1280" height="720" fill="url(#hermes-bg)" />
+                      <g transform="translate(640 330)" stroke="#D9B978" fill="none">
+                        <circle r="165" stroke-width="1.6" stroke-opacity="0.7" />
+                        <circle r="118" stroke-width="1.2" stroke-dasharray="4 6" stroke-opacity="0.55" />
+                        <polygon points="0,-105 92,55 -92,55" stroke-width="1.6" stroke-opacity="0.78" />
+                        <circle r="14" fill="#F0DFC2" stroke="none" />
+                      </g>
+                      <text x="640" y="615" text-anchor="middle" fill="#F0DFC2" font-family="Plus Jakarta Sans, sans-serif" font-size="38" font-weight="700" letter-spacing="4">
+                        HERMES TRISMEGISTO
+                      </text>
+                    </svg>
+                  </div>
+                  <div style="min-width: 0">
+                    <div style="font-size: 13.5px; font-weight: 600">Hermes Trismegisto</div>
+                    <div style="font-size: 12px; color: var(--text-muted)">
+                      Laura Egiptología · <span class="mono tabular">1000×1000 px</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="preset-group" role="group" aria-label="Opus bitrate preset">
+                  <button type="button" class="preset-btn" data-preset="48k" aria-pressed="false">48k</button>
+                  <button type="button" class="preset-btn" data-preset="64k" aria-pressed="true">64k</button>
+                  <button type="button" class="preset-btn" data-preset="96k" aria-pressed="false">96k</button>
+                </div>
+              </div>
+
+              <!-- Barra Raw -->
+              <div class="track-block">
+                <div class="track-header">
+                  <span>
+                    <span data-i18n="es">Original de YouTube (caché raw)</span>
+                    <span data-i18n="en">Original YouTube stream (raw cache)</span>
+                  </span>
+                  <span class="mono tabular">00:19:04</span>
+                </div>
+                <div class="track-bar" aria-hidden="true">
+                  <div class="seg-content" style="width: 69.4%"></div>
+                  <div class="seg-cut" data-raw-seg="self_promo" style="width: 1.8%"></div>
+                  <div class="seg-content" style="width: 20.6%"></div>
+                  <div class="seg-cut" data-raw-seg="outro" style="width: 8.2%"></div>
+                </div>
+              </div>
+
+              <!-- Barra Baked -->
+              <div class="track-block">
+                <div class="track-header">
+                  <span>
+                    <span data-i18n="es">Audiolibro exportado (.mka baked)</span>
+                    <span data-i18n="en">Exported audiobook (.mka baked)</span>
+                  </span>
+                  <span class="mono tabular" data-sim-baked-duration style="color: var(--ok-text); font-weight: 600">00:17:20</span>
+                </div>
+                <div class="track-bar" aria-hidden="true">
+                  <div class="seg-baked" style="width: 18%"></div>
+                  <div class="seg-baked" style="width: 26%"></div>
+                  <div class="seg-baked" style="width: 24%"></div>
+                  <div class="seg-baked" style="width: 32%"></div>
+                </div>
+              </div>
+
+              <!-- Casillas de omisión -->
+              <div class="skip-toggles">
+                <label class="skip-chip">
+                  <input type="checkbox" data-skip-toggle="self_promo" checked />
+                  <span data-i18n="es">Autopromoción curso (-00:11)</span>
+                  <span data-i18n="en">Self-promo read (-00:11)</span>
+                </label>
+                <label class="skip-chip">
+                  <input type="checkbox" data-skip-toggle="outro" checked />
+                  <span data-i18n="es">Cierre CTA + Academia (-01:33)</span>
+                  <span data-i18n="en">Closing CTA + Outro (-01:33)</span>
+                </label>
+              </div>
+
+              <!-- Métricas -->
+              <div class="metric-strip">
+                <div class="metric-cell">
+                  <span class="metric-label">
+                    <span data-i18n="es">Anuncios cortados</span>
+                    <span data-i18n="en">Removed segments</span>
+                  </span>
+                  <span class="metric-val warn tabular" data-sim-cut-duration>-01:44</span>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-label">
+                    <span data-i18n="es">Transición corte</span>
+                    <span data-i18n="en">Cut crossfade</span>
+                  </span>
+                  <span class="metric-val tabular">35 ms</span>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-label">
+                    <span data-i18n="es">Tamaño estimado</span>
+                    <span data-i18n="en">Estimated size</span>
+                  </span>
+                  <span class="metric-val ok tabular" data-sim-size>~8.3 MB</span>
+                </div>
+              </div>
+
+              <!-- Capítulos recalculados en vivo -->
+              <div class="chapter-list">
+                <div class="chapter-row">
+                  <span class="time-pill tabular" data-chapter-time="01">00:00:00</span>
+                  <span>
+                    <span data-i18n="es">01 · Introducción: ¿Quién fue Hermes Trismegisto?</span>
+                    <span data-i18n="en">01 · Introduction: Who was Hermes Trismegistus?</span>
+                  </span>
+                </div>
+                <div class="chapter-row">
+                  <span class="time-pill tabular" data-chapter-time="02">00:00:34</span>
+                  <span>
+                    <span data-i18n="es">02 · El mito esotérico y el origen egipcio</span>
+                    <span data-i18n="en">02 · The esoteric myth and Egyptian origins</span>
+                  </span>
+                </div>
+                <div class="chapter-row sub">
+                  <span class="time-pill tabular" data-chapter-time="02.1">00:01:26</span>
+                  <span>
+                    <span data-i18n="es">↳ Los manuscritos de Nag Hammadi</span>
+                    <span data-i18n="en">↳ The Nag Hammadi manuscripts</span>
+                  </span>
+                </div>
+                <div class="chapter-row">
+                  <span class="time-pill tabular" data-chapter-time="05">00:13:14</span>
+                  <span>
+                    <span data-i18n="es">05 · Conclusiones históricas y lectura crítica</span>
+                    <span data-i18n="en">05 · Historical conclusions &amp; critical reading</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECCIÓN 01: LA CAUSA
+           ========================================================= -->
+      <section id="why" class="section">
+        <div class="container">
+          <div class="section-intro">
+            <p class="eyebrow">
+              <span data-i18n="es">01 · La causa</span>
+              <span data-i18n="en">01 · Why VozzBook Exists</span>
+            </p>
+            <h2>
+              <span data-i18n="es">Escuchar conocimiento largo no debería sentirse como pelear con archivos rotos.</span>
+              <span data-i18n="en">Listening to long-form knowledge should not mean fighting messy files.</span>
+            </h2>
+            <p>
+              <span data-i18n="es">
+                Millones de horas de historia, filosofía, ciencia y entrevistas viven en YouTube. Al bajarlas para escucharlas sin conexión, aparecen siempre los mismos tres obstáculos:
+              </span>
+              <span data-i18n="en">
+                Millions of hours of history, philosophy, science, and deep interviews live on YouTube. Turning them into offline listening almost always hits the same three walls:
+              </span>
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <h3>
+                <span data-i18n="es">Archivos pesados e incómodos</span>
+                <span data-i18n="en">Bloated, rigid audio files</span>
+              </h3>
+              <p>
+                <span data-i18n="es">Los viejos MP3 y M4B ocupan mucho espacio y pierden estructura. Con Opus dentro de Matroska Audio (<code>.mka</code>), una hora de voz clara pesa ~28 MB con salto instantáneo en cualquier punto.</span>
+                <span data-i18n="en">Legacy MP3 and M4B files waste storage and flatten structure. Opus inside Matroska Audio (<code>.mka</code>) keeps crystal-clear speech around ~28 MB/hour with instant seeking.</span>
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>
+                <span data-i18n="es">Intros, anuncios y cortes destructivos</span>
+                <span data-i18n="en">Sponsor reads &amp; destructive edits</span>
+              </h3>
+              <p>
+                <span data-i18n="es">Los descargadores genéricos conservan menciones comerciales y cierres eternos. Si un corte queda mal en un editor clásico, toca descargar y repetir todo desde cero.</span>
+                <span data-i18n="en">Generic downloaders leave ads, self-promos, and long outros baked into your listening session—and fixing a 1-second mistake usually forces you to start over.</span>
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>
+                <span data-i18n="es">Sin encierro en un solo reproductor</span>
+                <span data-i18n="en">No proprietary player lock-in</span>
+              </h3>
+              <p>
+                <span data-i18n="es">VozzBook produce archivos autocontenidos con capítulos estándar Matroska, portada binaria y un contrato JSON abierto para que cualquier app Desktop o Android los lea fielmente.</span>
+                <span data-i18n="en">VozzBook exports self-contained files with standard Matroska chapters, native cover art, and an open JSON spec so any Desktop or Android player can read them faithfully.</span>
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECCIÓN 02: CÓMO OPERA (UI + BACKEND)
+           ========================================================= -->
+      <section id="how" class="section">
+        <div class="container">
+          <div class="section-intro">
+            <p class="eyebrow">
+              <span data-i18n="es">02 · Cómo opera el software</span>
+              <span data-i18n="en">02 · How the App &amp; Engine Work Together</span>
+            </p>
+            <h2>
+              <span data-i18n="es">Una interfaz clara al frente. Un motor rápido y reversible detrás.</span>
+              <span data-i18n="en">A calm desktop workbench upfront. A fast, reversible engine underneath.</span>
+            </h2>
+            <p>
+              <span data-i18n="es">Diseñado para que edites un audiolibro completo en minutos sin pelearte con líneas de comandos, mientras el motor local se encarga del trabajo pesado con precisión de milisegundos.</span>
+              <span data-i18n="en">Built so you can structure and clean an entire audiobook in minutes from one focused window, while the native backend handles audio precision and file safety behind the scenes.</span>
+            </p>
+          </div>
+
+          <div class="grid-4" style="margin-bottom: 24px">
+            <article class="card">
+              <span class="step-num">01 · INGESTA</span>
+              <h3>
+                <span data-i18n="es">URL o Plantilla Gemini</span>
+                <span data-i18n="en">URL or Gemini Prompt</span>
+              </h3>
+              <p>
+                <span data-i18n="es">Pega un enlace de YouTube o copia en 1 clic la plantilla lista para Gemini para recibir capítulos y bloques a omitir automáticamente.</span>
+                <span data-i18n="en">Paste any YouTube link or copy the built-in Gemini prompt in one click to auto-generate chapters and skip ranges.</span>
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="step-num">02 · STUDIO</span>
+              <h3>
+                <span data-i18n="es">Portada 1:1 y capítulos</span>
+                <span data-i18n="en">1:1 Cover &amp; Chapters</span>
+              </h3>
+              <p>
+                <span data-i18n="es">Encuadra la portada arrastrando y haciendo zoom, corrige títulos o subcapítulos y activa o desactiva cada corte con casillas simples.</span>
+                <span data-i18n="en">Pan and zoom your square 1:1 cover, polish chapter/subchapter titles, and toggle individual ad cuts with simple checkboxes.</span>
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="step-num">03 · CACHÉ</span>
+              <h3>
+                <span data-i18n="es">Sin re-descargar jamás</span>
+                <span data-i18n="en">Never re-download</span>
+              </h3>
+              <p>
+                <span data-i18n="es">Tu audio base se conserva intacto en librería local. ¿Un corte se pasó 2 segundos? Reabre desde Recientes, ajústalo y vuelve a exportar al instante.</span>
+                <span data-i18n="en">Your original audio stays safely cached locally. Notice a cut off by 2 seconds? Reopen from Recents, tweak it, and re-export in seconds.</span>
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="step-num">04 · BAKED</span>
+              <h3>
+                <span data-i18n="es">Corte suave y verificación</span>
+                <span data-i18n="en">Smooth cuts &amp; verify</span>
+              </h3>
+              <p>
+                <span data-i18n="es">Recorta anuncios con fundidos de 35 ms sin chasquidos, recalcula todos los capítulos y verifica el <code>.mka</code> final antes de entregártelo.</span>
+                <span data-i18n="en">Removes ads with click-free 35 ms crossfades, recalculates every chapter timestamp, and verifies the final <code>.mka</code> automatically.</span>
+              </p>
+            </article>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>
+                <span data-i18n="es">En la pantalla (Interfaz de escritorio)</span>
+                <span data-i18n="en">What you see (Desktop UI)</span>
+              </h3>
+              <ul class="rule-list" style="margin-top: 14px">
+                <li>
+                  <span data-i18n="es"><strong>Validación en vivo antes de exportar:</strong> detecta tiempos fuera de rango o capítulos desordenados con ajuste rápido en un clic.</span>
+                  <span data-i18n="en"><strong>Live pre-export checks:</strong> catches out-of-range timestamps or misordered chapters with one-click quick fixes.</span>
+                </li>
+                <li>
+                  <span data-i18n="es"><strong>Balance de tiempo en tiempo real:</strong> ves al instante cuánto duraba el video, cuántos minutos ahorras y la duración final exacta.</span>
+                  <span data-i18n="en"><strong>Live time balance:</strong> immediately see original length, total ad time removed, and your exact final audiobook duration.</span>
+                </li>
+                <li>
+                  <span data-i18n="es"><strong>Idioma desacoplado (ES / EN):</strong> selector integrado y diccionarios JSON abiertos para contribuciones de la comunidad.</span>
+                  <span data-i18n="en"><strong>Community i18n (ES / EN):</strong> built-in switcher and decoupled JSON locale files ready for community Pull Requests.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3>
+                <span data-i18n="es">Bajo el capó (Backend Rust + Motores independientes)</span>
+                <span data-i18n="en">Under the hood (Rust Backend + Decoupled Engines)</span>
+              </h3>
+              <ul class="rule-list" style="margin-top: 14px">
+                <li>
+                  <span data-i18n="es"><strong>Actualización sin recompilar:</strong> <code>yt-dlp</code>, <code>ffmpeg</code> y <code>ffprobe</code> viven independientes y se descargan/actualizan con verificación SHA-256 desde Motores.</span>
+                  <span data-i18n="en"><strong>Survives YouTube changes:</strong> <code>yt-dlp</code>, <code>ffmpeg</code>, and <code>ffprobe</code> stay decoupled and update with SHA-256 verification inside the app.</span>
+                </li>
+                <li>
+                  <span data-i18n="es"><strong>Procesamiento nativo y seguro:</strong> recorte de portada 1:1 (1000×1000 px), selector nativo de carpetas y protección contra sobrescritura accidental.</span>
+                  <span data-i18n="en"><strong>Fast, safe native processing:</strong> 1:1 cover cropping (1000×1000 px), native OS folder pickers, and overwrite confirmation in Rust.</span>
+                </li>
+                <li>
+                  <span data-i18n="es"><strong>Mismo motor en consola (<code>vozzbook-cli</code>):</strong> automatiza lotes desde terminal compartiendo exactamente la misma librería y contratos.</span>
+                  <span data-i18n="en"><strong>Shared CLI powerhouse (<code>vozzbook-cli</code>):</strong> automate batch builds from the terminal sharing the exact same local library and contracts.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECCIÓN 03: QUÉ APORTA A TU VIDA
+           ========================================================= -->
+      <section id="value" class="section">
+        <div class="container">
+          <div class="section-intro">
+            <p class="eyebrow">
+              <span data-i18n="es">03 · Qué aporta a tu vida</span>
+              <span data-i18n="en">03 · Real Value in Everyday Life</span>
+            </p>
+            <h2>
+              <span data-i18n="es">Recupera tu atención, tu batería y tu biblioteca personal.</span>
+              <span data-i18n="en">Reclaim your focus, your battery, and your personal audio library.</span>
+            </h2>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <span class="value-num">01</span>
+              <h3>
+                <span data-i18n="es">Escucha profunda sin pantallas ni algoritmos</span>
+                <span data-i18n="en">Deep listening without screens or feeds</span>
+              </h3>
+              <p>
+                <span data-i18n="es">Camina, maneja o viaja en avión escuchando ensayos y cursos sin notificaciones, sin recomendaciones infinitas y sin gastar datos móviles.</span>
+                <span data-i18n="en">Walk, commute, or fly while listening to deep lectures without autoplay traps, screen glare, or mobile data usage.</span>
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="value-num">02</span>
+              <h3>
+                <span data-i18n="es">Tu archivo permanece aunque el video desaparezca</span>
+                <span data-i18n="en">Your library stays even if videos vanish</span>
+              </h3>
+              <p>
+                <span data-i18n="es">Conservas archivos <code>.mka</code> abiertos, sin DRM y con sus capítulos y portada dentro. Tu biblioteca vive en tu disco, no rentada en una plataforma.</span>
+                <span data-i18n="en">You keep open, DRM-free <code>.mka</code> files with chapters and artwork embedded inside. Your library lives on your drive, not rented on a platform.</span>
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="value-num">03</span>
+              <h3>
+                <span data-i18n="es">Salta directo a la idea que buscas</span>
+                <span data-i18n="en">Jump straight to the idea you need</span>
+              </h3>
+              <p>
+                <span data-i18n="es">En lugar de arrastrar una barra ciega de 3 horas, navegas por capítulos y subcapítulos reales como si tuvieras el índice de un libro impreso.</span>
+                <span data-i18n="en">Instead of scrubbing blindly through a 3-hour track, navigate real chapters and subchapters just like a printed table of contents.</span>
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECCIÓN 04: ESPACIO LISTO PARA MULTIMEDIA + CALLOUT SPEC
+           Puedes añadir aquí capturas, audio de ejemplo (<audio controls>)
+           o videos (<video controls>) guardados en ./media/
+           ========================================================= -->
+      <section class="section">
+        <div class="container">
+          <div class="callout">
+            <div style="max-width: 640px">
+              <p class="eyebrow" style="margin-bottom: 6px">
+                <span data-i18n="es">Especificación abierta para reproductores</span>
+                <span data-i18n="en">Open specification for audio players</span>
+              </p>
+              <h2 style="font-size: 24px; margin-bottom: 8px">
+                <span data-i18n="es">¿Desarrollas un reproductor o quieres inspeccionar el formato .mka?</span>
+                <span data-i18n="en">Building an audio player or inspecting the .mka format?</span>
+              </h2>
+              <p style="margin: 0; font-size: 14.5px; color: var(--text-secondary)">
+                <span data-i18n="es">Consulta la documentación técnica completa del contenedor Matroska Audio, el esquema <code>VOZZBOOK_METADATA_JSON v1.0</code>, la plantilla para LLMs y el probador interactivo de la fórmula <code>raw → baked</code>.</span>
+                <span data-i18n="en">Explore the complete Matroska Audio container spec, the <code>VOZZBOOK_METADATA_JSON v1.0</code> schema, the LLM prompt template, and the interactive <code>raw → baked</code> formula tester.</span>
+              </p>
+            </div>
+            <a href="./mka-format.html" class="btn btn-primary">
+              <span data-i18n="es">Abrir especificación .mka v1.0 →</span>
+              <span data-i18n="en">Open .mka v1.0 specification →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong style="color: var(--text-primary)">VozzBook Suite</strong> ·
+          <span data-i18n="es">Audiolibros .mka (Opus) locales y contrato abierto v1.0.</span>
+          <span data-i18n="en">Local .mka (Opus) audiobooks &amp; open v1.0 contract.</span>
+        </div>
+        <div class="footer-links">
+          <a href="./mka-format.html">
+            <span data-i18n="es">Especificación .mka v1.0</span>
+            <span data-i18n="en">.mka v1.0 Specification</span>
+          </a>
+          <a href="https://github.com/seargentpepper/VozzBook" target="_blank" rel="noopener noreferrer">
+            GitHub · seargentpepper/VozzBook
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./site.js"></script>
+  </body>
+</html>

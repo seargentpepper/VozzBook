@@ -15,6 +15,20 @@ use crate::engines::{EngineKind, EngineResolver};
 use crate::error::AppError;
 use crate::timeline::extract_youtube_video_id;
 
+/// Builds `yt-dlp` arguments to download ONLY the video's thumbnail (`--skip-download --write-thumbnail`).
+pub fn build_thumbnail_args(video_url: &str, project_dir: &Path) -> Vec<String> {
+    let output_template = project_dir.join("raw_media.%(ext)s");
+    vec![
+        "--no-playlist".into(),
+        "--skip-download".into(),
+        "--write-thumbnail".into(),
+        "--no-warnings".into(),
+        "-o".into(),
+        output_template.to_string_lossy().into_owned(),
+        video_url.to_string(),
+    ]
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize, Type)]
 pub struct YoutubeMetadata {
     pub video_id: String,
@@ -249,6 +263,72 @@ pub async fn analyze_youtube_url(
     parse_ytdlp_dump_json(&stdout)
 }
 
+/// Downloads only the original YouTube thumbnail into `cache/<project_id>/` without downloading audio.
+pub async fn download_youtube_thumbnail(
+    resolver: &EngineResolver,
+    cache: &CacheStore,
+    project_id: &str,
+    url: &str,
+) -> Result<Option<String>, AppError> {
+    let (_id, canonical_url) = canonical_youtube_url(url)?;
+    let yt_dlp_path = resolve_yt_dlp(resolver, cache)?;
+    let project_dir = cache.project_dir(project_id)?;
+    fs::create_dir_all(&project_dir).map_err(|err| AppError::IoError {
+        message: "No se pudo preparar la carpeta del proyecto en caché.".into(),
+        detail: Some(err.to_string()),
+    })?;
+
+    let mut cmd = Command::new(yt_dlp_path);
+    cmd.args(build_thumbnail_args(&canonical_url, &project_dir));
+    #[cfg(windows)]
+    {
+        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+        cmd.creation_flags(CREATE_NO_WINDOW);
+    }
+
+    let output = timeout(Duration::from_secs(30), cmd.output())
+        .await
+        .map_err(|_| AppError::EngineExecutionFailed {
+            message: "Tiempo de espera agotado al descargar la miniatura con yt-dlp.".into(),
+            detail: None,
+        })?
+        .map_err(|err| AppError::EngineExecutionFailed {
+            message: "No se pudo ejecutar yt-dlp para descargar la miniatura.".into(),
+            detail: Some(err.to_string()),
+        })?;
+
+    if !output.status.success() {
+        return Ok(None);
+    }
+
+    Ok(find_thumbnail_file(&project_dir))
+}
+
+fn find_thumbnail_file(project_dir: &Path) -> Option<String> {
+    let entries = fs::read_dir(project_dir).ok()?;
+    for entry in entries.flatten() {
+        let path = entry.path();
+        if !path.is_file() {
+            continue;
+        }
+        let Some(name) = path.file_name().and_then(|n| n.to_str()) else {
+            continue;
+        };
+        if !name.starts_with("raw_media.") {
+            continue;
+        }
+        let ext = path
+            .extension()
+            .and_then(|e| e.to_str())
+            .map(str::to_ascii_lowercase)
+            .unwrap_or_default();
+        if matches!(ext.as_str(), "webp" | "jpg" | "jpeg" | "png") {
+            return Some(name.to_string());
+        }
+    }
+    None
+}
+
 /// Downloads raw Opus audio and thumbnail into `cache/<project_id>/` streaming progress events.
 pub async fn download_youtube_media<F>(
     resolver: &EngineResolver,
@@ -378,8 +458,8 @@ mod tests {
     use std::path::Path;
 
     use super::{
-        analyze_youtube_url, build_analyze_args, build_download_args, parse_download_progress_line,
-        parse_ytdlp_dump_json,
+        analyze_youtube_url, build_analyze_args, build_download_args, build_thumbnail_args,
+        parse_download_progress_line, parse_ytdlp_dump_json,
     };
     use crate::cache::CacheStore;
     use crate::engines::EngineResolver;
@@ -443,5 +523,16 @@ mod tests {
         )
         .expect("Parse standard yt-dlp line");
         assert!((fallback.percent - 75.0).abs() < 0.01);
+    }
+
+    #[test]
+    fn test_thumbnail_args_only_fetches_thumbnail_without_playlist() {
+        let args = build_thumbnail_args(
+            "https://www.youtube.com/watch?v=8kiCDZc3rRQ",
+            Path::new("C:\\cache\\yt_8kiCDZc3rRQ"),
+        );
+        assert!(args.contains(&"--no-playlist".to_string()));
+        assert!(args.contains(&"--skip-download".to_string()));
+        assert!(args.contains(&"--write-thumbnail".to_string()));
     }
 }

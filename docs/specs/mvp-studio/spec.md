@@ -116,6 +116,11 @@
 - **Escenario:** La ruta de salida seleccionada queda sin permisos de escritura o se corta la conexión durante la descarga.
 - **Criterio de aceptación:** La aplicación permanece operativa, no deja archivos finales corruptos a medio escribir en la carpeta de destino y conserva el estado del proyecto para reintentar.
 
+### REQ-016 — Aislamiento del entorno de desarrollo y compilación reproducible (Zero-Lock Dev/CI)
+- **Requisito:** WHEN se inicia el entorno interactivo de desarrollo o se ejecuta la compilación oficial de distribución, THEN el sistema SHALL aislar los artefactos nativos en compilación del observador de archivos de la interfaz web y definir de forma explícita y determinista el punto de entrada nativo y los comandos previos de empaquetado.
+- **Escenario:** El desarrollador ejecuta el comando de desarrollo local en Windows mientras el compilador nativo enlaza ejecutables temporales en disco, o el flujo automatizado en la nube genera el instalador final.
+- **Criterio de aceptación:** El servidor de desarrollo web no falla por bloqueos de archivo (`EBUSY`) sobre ejecutables nativos en compilación, el arranque selecciona automáticamente la aplicación de escritorio sin ambigüedad frente a la herramienta CLI y la validación previa de tipos, pruebas y empaquetado web concluye con código de salida `0` antes de generar la versión final.
+
 ---
 
 ## 4. Casos Límite Obligatorios
@@ -126,13 +131,14 @@
 4. **URL de lista de reproducción (playlist) de YouTube:** Si el usuario pega una URL de video que incluye parámetros de lista (`&list=...`), el análisis debe procesar únicamente el video individual referenciado sin intentar descargar una lista completa en el MVP.
 5. **Orden JSON sin `skip_segments` o sin `subchapters`:** Debe compilarse y exportarse válidamente como un `.mka` limpio con capítulos planos y `skip_segments: []`.
 6. **Colisión de nombre en carpeta destino:** Si ya existe un `.mka` con el mismo nombre en la carpeta de salida, debe evitar sobrescritura silenciosa (solicitando confirmación o sugiriendo sufijo único).
+7. **Bloqueo concurrente de artefactos nativos durante desarrollo (`EBUSY` en Windows):** Mientras el compilador nativo enlaza o copia binarios temporales en disco, el observador de archivos de la interfaz web debe excluir los directorios de compilación nativa, motores externos y prototipos heredados para evitar cierres abruptos del servidor local.
 
 ---
 
 ## 5. Checklist de Salida (Fases 2 y 3 SDD)
 
 - [x] Todos los bloques de refinamiento (A, B, C, D) tienen respuesta explícita del usuario.
-- [x] Todos los requisitos (`REQ-001` a `REQ-015`) usan sintaxis EARS con un único resultado `SHALL` testeable.
+- [x] Todos los requisitos (`REQ-001` a `REQ-016`) usan sintaxis EARS con un único resultado `SHALL` testeable.
 - [x] Ningún requisito contiene detalles de implementación (ni nombres de librerías, clases, comandos internos o estructura de código).
 - [x] No quedan marcadores `[NEEDS CLARIFICATION]`.
 - [x] Cada requisito incluye escenarios concretos y criterios de aceptación medibles u observables.

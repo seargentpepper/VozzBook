@@ -10,11 +10,13 @@ use crate::error::AppError;
 use crate::timeline::{SchemaV1, TimelineMode, ValidationIssue};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize, Serialize, Type)]
-#[serde(rename_all = "snake_case")]
 pub enum AudioPreset {
     #[default]
+    #[serde(rename = "enriched_64k_mono", alias = "enriched64k_mono")]
     Enriched64kMono,
+    #[serde(rename = "compact_48k_mono", alias = "compact48k_mono")]
     Compact48kMono,
+    #[serde(rename = "hifi_96k_stereo", alias = "hifi96k_stereo")]
     Hifi96kStereo,
 }
 
@@ -22,6 +24,8 @@ pub enum AudioPreset {
 pub struct AppConfig {
     pub custom_engine_dir: Option<String>,
     pub last_output_dir: Option<String>,
+    #[serde(default)]
+    pub custom_cache_dir: Option<String>,
     #[serde(default)]
     pub default_preset: AudioPreset,
 }
@@ -84,8 +88,18 @@ impl CacheStore {
         &self.root_dir
     }
 
-    /// Directory containing per-project cached folders.
+    /// Directory containing per-project cached folders (honors `custom_cache_dir` in `config.json`).
     pub fn cache_dir(&self) -> PathBuf {
+        if let Ok(cfg) = self.load_config() {
+            if let Some(custom) = cfg
+                .custom_cache_dir
+                .as_deref()
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+            {
+                return PathBuf::from(custom);
+            }
+        }
         self.root_dir.join("cache")
     }
 
@@ -319,6 +333,28 @@ fn resolve_default_root_dir() -> Result<PathBuf, AppError> {
     })
 }
 
+/// Resolves a sensible default export directory (`<HOME>/Music/VozzBook` or fallback `<HOME>/VozzBook`)
+/// so the UI never defaults to `"."`.
+pub fn default_export_dir() -> PathBuf {
+    if let Some(home) = std::env::var_os("USERPROFILE").or_else(|| std::env::var_os("HOME")) {
+        let home_path = PathBuf::from(home);
+        let music_dir = home_path.join("Music");
+        if music_dir.is_dir() {
+            return music_dir.join("VozzBook");
+        }
+        return home_path.join("VozzBook");
+    }
+
+    #[cfg(target_os = "windows")]
+    if let Some(local_app_data) = std::env::var_os("LOCALAPPDATA") {
+        return PathBuf::from(local_app_data)
+            .join("VozzBookStudio")
+            .join("output");
+    }
+
+    PathBuf::from("VozzBook")
+}
+
 #[cfg(test)]
 mod tests {
     use std::collections::HashMap;
@@ -393,11 +429,32 @@ mod tests {
         let updated = AppConfig {
             custom_engine_dir: Some("C:\\Engines".into()),
             last_output_dir: Some("C:\\Audiobooks".into()),
+            custom_cache_dir: None,
             default_preset: AudioPreset::Hifi96kStereo,
         };
         store.save_config(&updated).expect("Save config");
         let reloaded = store.load_config().expect("Load saved config");
         assert_eq!(reloaded, updated);
+    }
+
+    #[test]
+    fn custom_cache_dir_overrides_default_cache_location() {
+        let tmp = TempDir::new("cache_override");
+        let custom = TempDir::new("custom_library");
+        let store = CacheStore::with_root_dir(tmp.path.clone());
+        assert_eq!(store.cache_dir(), tmp.path.join("cache"));
+
+        store
+            .save_config(&AppConfig {
+                custom_engine_dir: None,
+                last_output_dir: None,
+                custom_cache_dir: Some(custom.path.display().to_string()),
+                default_preset: AudioPreset::Enriched64kMono,
+            })
+            .expect("Save config with custom cache");
+
+        assert_eq!(store.cache_dir(), custom.path);
+        assert!(!super::default_export_dir().as_os_str().is_empty());
     }
 
     #[test]
@@ -444,5 +501,33 @@ mod tests {
             .load_project("../outside")
             .expect_err("Should reject traversal");
         assert_eq!(err.code(), "PROJECT_NOT_FOUND");
+    }
+
+    #[test]
+    fn audio_preset_serializes_canonical_snake_case_and_accepts_legacy_aliases() {
+        assert_eq!(
+            serde_json::to_string(&AudioPreset::Enriched64kMono).unwrap(),
+            "\"enriched_64k_mono\""
+        );
+        assert_eq!(
+            serde_json::to_string(&AudioPreset::Compact48kMono).unwrap(),
+            "\"compact_48k_mono\""
+        );
+        assert_eq!(
+            serde_json::to_string(&AudioPreset::Hifi96kStereo).unwrap(),
+            "\"hifi_96k_stereo\""
+        );
+        assert_eq!(
+            serde_json::from_str::<AudioPreset>("\"enriched64k_mono\"").unwrap(),
+            AudioPreset::Enriched64kMono
+        );
+        assert_eq!(
+            serde_json::from_str::<AudioPreset>("\"compact48k_mono\"").unwrap(),
+            AudioPreset::Compact48kMono
+        );
+        assert_eq!(
+            serde_json::from_str::<AudioPreset>("\"hifi96k_stereo\"").unwrap(),
+            AudioPreset::Hifi96kStereo
+        );
     }
 }

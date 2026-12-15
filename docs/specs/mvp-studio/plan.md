@@ -206,3 +206,22 @@ M1: Esqueleto Cargo/Tauri + AppError + Config/CacheStore
 | `REQ-013` | Verificar con `ffprobe` stream Opus, portada, capítulos Matroska y `VOZZBOOK_METADATA_JSON` | §2.6, §5.5 | `T-014` (`Post-mux verification`) |
 | `REQ-014` | Conservar caché tras exportar, listar/abrir/eliminar recientes y abrir carpeta caché | §2.3, §3.1, §5.3 | `T-002` (`CacheStore`) |
 | `REQ-015` | Abortar fallo recuperable sin corromper caché/destino devolviendo `AppError` claro | §0, §2.6, §3.1, §5.5 | `T-001` (`AppError`) + `T-015` (`IPC & Bindings`) |
+| `REQ-016` | Aislamiento Zero-Lock en dev (`server.watch.ignored`) y manifiestos deterministas para CI | §9 | `Pre-Flight Dev/CI Gate` |
+
+---
+
+## 9. Plan de Acción SDD: Diagnóstico de Fallas de Compilación y Gate Pre-Release (`REQ-016`)
+
+### 9.1 Causa raíz de las fallas registradas
+1. **`EBUSY: resource busy or locked` en `vite` (`errno -4082`):** Vite observa por defecto todo el árbol raíz; al compilar `src-tauri/target/debug/.../vozzbook_studio.exe` en Windows, Cargo bloquea temporalmente el ejecutable durante el enlazado y el `FSWatcher` de Node aborta `beforeDevCommand`.
+2. **Manifiestos incompletos entre capas:**
+   - Ausencia inicial de `"tauri"` y `@tauri-apps/cli` en `package.json`.
+   - Ausencia inicial de `beforeDevCommand` / `beforeBuildCommand` en `src-tauri/tauri.conf.json`.
+   - Ambigüedad en `src-tauri/Cargo.toml` al coexistir dos binarios (`vozzbook_studio` y `vozzbook-cli`) sin `default-run = "vozzbook_studio"`.
+
+### 9.2 Medidas técnicas obligatorias
+1. **Exclusión explícita en `vite.config.ts`:** `server.watch.ignored` debe excluir `**/src-tauri/**`, `**/vozzbook-UI/**`, `**/engines/**` y `**/dist/**`.
+2. **Determinismo de manifiestos:** `default-run = "vozzbook_studio"` en `src-tauri/Cargo.toml`, `beforeDevCommand: "npm run dev"` y `beforeBuildCommand: "npm run build"` en `src-tauri/tauri.conf.json`, y script `"tauri": "tauri"` en `package.json`.
+3. **Gate de verificación antes de versión final (GitHub-Only Builds):**
+   - Local: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`, `npm run typecheck`, `npm test`, `npm run build` y `npx tauri info`.
+   - Nube (`.github/workflows/release.yml`): ejecuta las mismas comprobaciones antes de `tauri-apps/tauri-action@v0`.

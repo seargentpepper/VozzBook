@@ -8,6 +8,7 @@ import * as __TAURI_EVENT from "@tauri-apps/api/event";
 export const commands = {
 	checkEngines: (options?: InvokeOptions) => typedError<EngineHealthReport_Serialize, AppError_Serialize>(__TAURI_INVOKE("check_engines", undefined, options)),
 	setCustomEngineDir: (dir: string | null, options?: InvokeOptions) => typedError<EngineHealthReport_Serialize, AppError_Serialize>(__TAURI_INVOKE("set_custom_engine_dir", { dir }, options)),
+	downloadEngines: (force: boolean, options?: InvokeOptions) => typedError<EngineHealthReport_Serialize, AppError_Serialize>(__TAURI_INVOKE("download_engines", { force }, options)),
 	openEnginesFolder: (options?: InvokeOptions) => typedError<null, AppError_Serialize>(__TAURI_INVOKE("open_engines_folder", undefined, options)),
 	parseOrderJson: (rawText: string, options?: InvokeOptions) => typedError<ParsedOrderPreview_Serialize, AppError_Serialize>(__TAURI_INVOKE("parse_order_json", { rawText }, options)),
 	analyzeYoutubeSource: (input: AnalyzeInput, options?: InvokeOptions) => typedError<ProjectDocument_Serialize, AppError_Serialize>(__TAURI_INVOKE("analyze_youtube_source", { input }, options)),
@@ -15,10 +16,17 @@ export const commands = {
 	saveProjectDraft: (projectId: string, draft: ProjectDraft, options?: InvokeOptions) => typedError<ProjectDocument_Serialize, AppError_Serialize>(__TAURI_INVOKE("save_project_draft", { projectId, draft }, options)),
 	downloadProjectMedia: (projectId: string, options?: InvokeOptions) => typedError<ProjectDocument_Serialize, AppError_Serialize>(__TAURI_INVOKE("download_project_media", { projectId }, options)),
 	processCoverImage: (projectId: string, source: CoverInput, crop: CropRect, options?: InvokeOptions) => typedError<CoverPreviewResult, AppError_Serialize>(__TAURI_INVOKE("process_cover_image", { projectId, source, crop }, options)),
-	exportMkaBaked: (request: ExportRequest, options?: InvokeOptions) => typedError<ExportResult, AppError_Serialize>(__TAURI_INVOKE("export_mka_baked", { request }, options)),
+	exportMkaBaked: (request: ExportRequest_Deserialize, options?: InvokeOptions) => typedError<ExportResult, AppError_Serialize>(__TAURI_INVOKE("export_mka_baked", { request }, options)),
 	listRecentProjects: (options?: InvokeOptions) => typedError<RecentProjectSummary[], AppError_Serialize>(__TAURI_INVOKE("list_recent_projects", undefined, options)),
 	loadCachedProject: (projectId: string, options?: InvokeOptions) => typedError<ProjectDocument_Serialize, AppError_Serialize>(__TAURI_INVOKE("load_cached_project", { projectId }, options)),
 	deleteCachedProject: (projectId: string, options?: InvokeOptions) => typedError<null, AppError_Serialize>(__TAURI_INVOKE("delete_cached_project", { projectId }, options)),
+	clearAllCache: (options?: InvokeOptions) => typedError<null, AppError_Serialize>(__TAURI_INVOKE("clear_all_cache", undefined, options)),
+	getAppConfig: (options?: InvokeOptions) => typedError<AppConfig_Serialize, AppError_Serialize>(__TAURI_INVOKE("get_app_config", undefined, options)),
+	saveAppConfig: (config: AppConfig_Deserialize, options?: InvokeOptions) => typedError<AppConfig_Serialize, AppError_Serialize>(__TAURI_INVOKE("save_app_config", { config }, options)),
+	getStorageInfo: (options?: InvokeOptions) => typedError<StorageInfo, AppError_Serialize>(__TAURI_INVOKE("get_storage_info", undefined, options)),
+	pickFolder: (title: string | null, initialDir: string | null, options?: InvokeOptions) => typedError<string | null, AppError_Serialize>(__TAURI_INVOKE("pick_folder", { title, initialDir }, options)),
+	openExternalUrl: (url: string, options?: InvokeOptions) => typedError<null, AppError_Serialize>(__TAURI_INVOKE("open_external_url", { url }, options)),
+	getProjectCoverDataUrl: (projectId: string, options?: InvokeOptions) => typedError<string | null, AppError_Serialize>(__TAURI_INVOKE("get_project_cover_data_url", { projectId }, options)),
 	openCacheFolder: (options?: InvokeOptions) => typedError<null, AppError_Serialize>(__TAURI_INVOKE("open_cache_folder", undefined, options)),
 	openFolderInExplorer: (path: string, options?: InvokeOptions) => typedError<null, AppError_Serialize>(__TAURI_INVOKE("open_folder_in_explorer", { path }, options)),
 };
@@ -70,6 +78,22 @@ export type AnalyzeInput = {
 	raw_input: string,
 };
 
+export type AppConfig = AppConfig_Serialize | AppConfig_Deserialize;
+
+export type AppConfig_Deserialize = {
+	custom_engine_dir?: string | null,
+	last_output_dir?: string | null,
+	custom_cache_dir?: string | null,
+	default_preset?: AudioPreset_Deserialize,
+};
+
+export type AppConfig_Serialize = {
+	custom_engine_dir: string | null,
+	last_output_dir: string | null,
+	custom_cache_dir: string | null,
+	default_preset: AudioPreset_Serialize,
+};
+
 export type AppError = AppError_Serialize | AppError_Deserialize;
 
 export type AppError_Deserialize = {
@@ -84,9 +108,13 @@ export type AppError_Serialize = {
 	detail: string | null,
 };
 
-export type AudioPreset = "enriched64k_mono" | "compact48k_mono" | "hifi96k_stereo";
+export type AudioPreset = AudioPreset_Serialize | AudioPreset_Deserialize;
 
-export type CoverInput = { kind: "cached_thumbnail" } | { kind: "custom_file"; path: string };
+export type AudioPreset_Deserialize = "enriched_64k_mono" | "enriched64k_mono" | "compact_48k_mono" | "compact48k_mono" | "hifi_96k_stereo" | "hifi96k_stereo";
+
+export type AudioPreset_Serialize = "enriched_64k_mono" | "compact_48k_mono" | "hifi_96k_stereo";
+
+export type CoverInput = { kind: "cached_thumbnail" } | { kind: "custom_file"; path: string } | { kind: "custom_base64"; data_url: string };
 
 export type CoverPreviewResult = {
 	output_path: string,
@@ -168,11 +196,21 @@ export type ExportProgressEvent = {
 	message: string,
 };
 
-export type ExportRequest = {
+export type ExportRequest = ExportRequest_Serialize | ExportRequest_Deserialize;
+
+export type ExportRequest_Deserialize = {
 	project_id: string,
 	output_dir: string,
 	file_name: string,
-	preset: AudioPreset,
+	preset: AudioPreset_Deserialize,
+	overwrite_confirmed: boolean,
+};
+
+export type ExportRequest_Serialize = {
+	project_id: string,
+	output_dir: string,
+	file_name: string,
+	preset: AudioPreset_Serialize,
 	overwrite_confirmed: boolean,
 };
 
@@ -345,6 +383,11 @@ export type SchemaV1 = {
 export type SkipAction = "SKIP" | "END_PLAYBACK";
 
 export type SkipCategory = "intro" | "sponsor" | "self_promo" | "outro";
+
+export type StorageInfo = {
+	default_output_dir: string,
+	resolved_cache_dir: string,
+};
 
 export type TimelineMode = "raw" | "baked";
 

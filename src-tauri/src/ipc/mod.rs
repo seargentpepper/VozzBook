@@ -36,6 +36,7 @@ pub fn specta_builder() -> Builder<tauri::Wry> {
         .commands(collect_commands![
             commands::check_engines,
             commands::set_custom_engine_dir,
+            commands::download_engines,
             commands::open_engines_folder,
             commands::parse_order_json,
             commands::analyze_youtube_source,
@@ -47,6 +48,13 @@ pub fn specta_builder() -> Builder<tauri::Wry> {
             commands::list_recent_projects,
             commands::load_cached_project,
             commands::delete_cached_project,
+            commands::clear_all_cache,
+            commands::get_app_config,
+            commands::save_app_config,
+            commands::get_storage_info,
+            commands::pick_folder,
+            commands::open_external_url,
+            commands::get_project_cover_data_url,
             commands::open_cache_folder,
             commands::open_folder_in_explorer,
         ])
@@ -96,6 +104,10 @@ mod tests {
             "listRecentProjects",
             "loadCachedProject",
             "deleteCachedProject",
+            "clearAllCache",
+            "getAppConfig",
+            "saveAppConfig",
+            "getProjectCoverDataUrl",
             "openCacheFolder",
             "openFolderInExplorer",
         ] {

@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="es" data-lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VozzBook · Contrato Abierto .mka + JSON v1.0</title>
+    <meta
+      name="description"
+      content="Especificación abierta del formato Matroska Audio (.mka) y esquema JSON v1.0 de VozzBook para reproductores externos e ingesta LLM."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./site.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="./index.html" class="wordmark">VozzBook</a>
+
+        <nav class="nav-links" aria-label="Spec navigation">
+          <a href="./index.html">
+            <span data-i18n="es">← Inicio</span>
+            <span data-i18n="en">← Home</span>
+          </a>
+          <a href="#container">
+            <span data-i18n="es">Contenedor</span>
+            <span data-i18n="en">Container</span>
+          </a>
+          <a href="#schema">
+            <span data-i18n="es">Esquema JSON</span>
+            <span data-i18n="en">JSON Schema</span>
+          </a>
+          <a href="#order">
+            <span data-i18n="es">Plantilla LLM</span>
+            <span data-i18n="en">LLM Prompt</span>
+          </a>
+          <a href="#players">
+            <span data-i18n="es">Reproductores</span>
+            <span data-i18n="en">Players</span>
+          </a>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="lang-switch" role="group" aria-label="Language selector">
+            <button type="button" class="lang-btn" data-set-lang="es" aria-pressed="true">ES</button>
+            <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+          </div>
+
+          <button type="button" class="icon-btn" data-toggle-theme aria-label="Toggle theme">
+            <svg data-theme-icon="light" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg data-theme-icon="dark" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
+
+          <a
+            href="https://github.com/seargentpepper/VozzBook"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-sm btn-github hide-mobile"
+          >
+            <span>GitHub</span>
+          </a>
+
+          <button type="button" class="icon-btn mobile-toggle" data-mobile-toggle aria-label="Menu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" data-mobile-drawer>
+        <a href="./index.html"><span data-i18n="es">← Inicio</span><span data-i18n="en">← Home</span></a>
+        <a href="#container"><span data-i18n="es">Contenedor .mka</span><span data-i18n="en">.mka Container</span></a>
+        <a href="#schema"><span data-i18n="es">Esquema JSON v1.0</span><span data-i18n="en">JSON Schema v1.0</span></a>
+        <a href="#order"><span data-i18n="es">Plantilla LLM</span><span data-i18n="en">LLM Prompt</span></a>
+        <a href="#players"><span data-i18n="es">Reproductores</span><span data-i18n="en">Players</span></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="section" style="padding: 48px 0 40px">
+        <div class="container">
+          <p class="eyebrow">
+            <span data-i18n="es">Especificación Abierta · schema_version: "1.0"</span>
+            <span data-i18n="en">Open Specification · schema_version: "1.0"</span>
+          </p>
+          <h1>
+            <span data-i18n="es">Contrato Abierto de Formato .mka + JSON v1.0</span>
+            <span data-i18n="en">Open .mka Container + JSON v1.0 Specification</span>
+          </h1>
+          <p class="lead">
+            <span data-i18n="es">Especificación autoritativa del archivo <code>.mka</code> producido por VozzBook y de la orden JSON para LLMs. Diseñada para que cualquier reproductor (Desktop, Android o de terceros) interprete audio, portada, capítulos y subcapítulos sin depender del código fuente de Suite.</span>
+            <span data-i18n="en">Authoritative specification for VozzBook <code>.mka</code> files and LLM ingestion orders. Designed so any player (Desktop, Android, or third-party) can decode audio, artwork, chapters, and nested subchapters without depending on Suite's source code.</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- 01. Container -->
+      <section id="container" class="section">
+        <div class="container">
+          <div class="section-intro">
+            <p class="eyebrow">
+              <span data-i18n="es">01 · Contenedor Matroska Audio (.mka)</span>
+              <span data-i18n="en">01 · Matroska Audio Container (.mka)</span>
+            </p>
+            <h2>
+              <span data-i18n="es">Cuatro elementos obligatorios en un archivo autocontenido</span>
+              <span data-i18n="en">Four required pillars inside one self-contained file</span>
+            </h2>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th><span data-i18n="es">Elemento</span><span data-i18n="en">Element</span></th>
+                  <th><span data-i18n="es">Especificación técnica</span><span data-i18n="en">Technical specification</span></th>
+                  <th><span data-i18n="es">Propósito</span><span data-i18n="en">Purpose</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong data-i18n="es">Pista de audio</strong><strong data-i18n="en">Audio stream</strong></td>
+                  <td>
+                    <span data-i18n="es">Códec <code>A_OPUS</code> (48 kHz, <code>-application audio</code> VBR). En exportación <code>baked</code>: <code>64 kbps</code> mono por defecto (~28 MB/h), <code>48 kbps</code> mono (compacto) o <code>96 kbps</code> estéreo (alta fidelidad).</span>
+                    <span data-i18n="en">Codec <code>A_OPUS</code> (48 kHz, <code>-application audio</code> VBR). In <code>baked</code> exports: <code>64 kbps</code> mono default (~28 MB/h), <code>48 kbps</code> mono (compact), or <code>96 kbps</code> stereo (hi-fi).</span>
+                  </td>
+                  <td>
+                    <span data-i18n="es">Alta claridad tonal en voz y música suave junto con seeking rápido en archivos largos.</span>
+                    <span data-i18n="en">Crystal-clear speech and soft background audio with instant seeking across multi-hour files.</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong data-i18n="es">Portada binaria</strong><strong data-i18n="en">Binary cover art</strong></td>
+                  <td>
+                    <span data-i18n="es">Matroska <code>Attachment</code> llamado <code>cover.jpg</code> (<code>image/jpeg</code>) o <code>cover.webp</code> (<code>image/webp</code>), proporción 1:1, <code>1000×1000 px</code>.</span>
+                    <span data-i18n="en">Matroska <code>Attachment</code> named <code>cover.jpg</code> (<code>image/jpeg</code>) or <code>cover.webp</code> (<code>image/webp</code>), 1:1 square, <code>1000×1000 px</code>.</span>
+                  </td>
+                  <td>
+                    <span data-i18n="es">Compatibilidad nativa con exploradores del sistema, VLC y reproductores dedicados sin Base64.</span>
+                    <span data-i18n="en">Native compatibility with OS thumbnails, VLC, and dedicated players without Base64 overhead.</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong data-i18n="es">Capítulos estándar</strong><strong data-i18n="en">Native Matroska chapters</strong></td>
+                  <td>
+                    <span data-i18n="es">Árbol nativo Matroska (<code>EditionEntry</code> / <code>ChapterAtom</code> / <code>TIMEBASE=1/1000</code>).</span>
+                    <span data-i18n="en">Standard Matroska chapter tree (<code>EditionEntry</code> / <code>ChapterAtom</code> / <code>TIMEBASE=1/1000</code>).</span>
+                  </td>
+                  <td>
+                    <span data-i18n="es">Navegación de respaldo inmediata en cualquier reproductor genérico (VLC, mpv, ExoPlayer).</span>
+                    <span data-i18n="en">Universal fallback navigation in any generic player even if it ignores custom JSON tags.</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong data-i18n="es">Etiqueta JSON híbrida</strong><strong data-i18n="en">Hybrid JSON tag</strong></td>
+                  <td>
+                    <span data-i18n="es">Tag global <code>VOZZBOOK_METADATA_JSON</code> (UTF-8 del Esquema <code>v1.0</code>), más tags estándar <code>TITLE</code>, <code>ARTIST</code>, <code>LANGUAGE</code>.</span>
+                    <span data-i18n="en">Global tag <code>VOZZBOOK_METADATA_JSON</code> (UTF-8 Schema <code>v1.0</code>), plus standard <code>TITLE</code>, <code>ARTIST</code>, and <code>LANGUAGE</code> tags.</span>
+                  </td>
+                  <td>
+                    <span data-i18n="es">Fuente de verdad completa: subcapítulos anidados, IDs estables para marcadores y modo <code>raw</code>/<code>baked</code>.</span>
+                    <span data-i18n="en">Single source of truth for nested subchapters, stable bookmark IDs, and <code>raw</code>/<code>baked</code> mode.</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. Schema -->
+      <section id="schema" class="section">
+        <div class="container">
+          <div class="section-intro">
+            <p class="eyebrow">
+              <span data-i18n="es">02 · Esquema Compilado (VOZZBOOK_METADATA_JSON)</span>
+              <span data-i18n="en">02 · Compiled Schema (VOZZBOOK_METADATA_JSON)</span>
+            </p>
+            <h2>
+              <span data-i18n="es">Reglas estructurales inmutables y contrato de tipos</span>
+              <span data-i18n="en">Immutable structural rules &amp; field types</span>
+            </h2>
+          </div>
+
+          <ul class="rule-list" style="margin-bottom: 24px">
+            <li>
+              <span data-i18n="es"><strong>1. Milisegundos enteros (<code>u64</code>) como única verdad:</strong> todos los tiempos usan <code>start_ms</code>, <code>end_ms</code>, <code>duration_ms</code> y <code>effective_duration_ms</code>.</span>
+              <span data-i18n="en"><strong>1. Integer milliseconds (<code>u64</code>) only:</strong> all timings live in <code>start_ms</code>, <code>end_ms</code>, <code>duration_ms</code>, and <code>effective_duration_ms</code>.</span>
+            </li>
+            <li>
+              <span data-i18n="es"><strong>2. IDs deterministas estables:</strong> capítulos (<code>ch_01</code>), subcapítulos (<code>ch_02_01</code>) y omisiones (<code>skip_01</code>) conservan su clave aunque cambien los títulos.</span>
+              <span data-i18n="en"><strong>2. Deterministic stable IDs:</strong> chapters (<code>ch_01</code>), subchapters (<code>ch_02_01</code>), and skip blocks (<code>skip_01</code>) preserve IDs so bookmarks never break.</span>
+            </li>
+            <li>
+              <span data-i18n="es"><strong>3. Subcapítulos con fin implícito:</strong> el fin de un subcapítulo es el <code>start_ms</code> del siguiente o el <code>end_ms</code> del capítulo padre.</span>
+              <span data-i18n="en"><strong>3. Implicit subchapter end times:</strong> a subchapter ends at the next subchapter's <code>start_ms</code> or its parent <code>chapter.end_ms</code>.</span>
+            </li>
+            <li>
+              <span data-i18n="es"><strong>4. Catálogo cerrado de omisiones:</strong> 4 categorías (<code>intro</code>, <code>sponsor</code>, <code>self_promo</code>, <code>outro</code>) y 2 acciones (<code>SKIP</code>, <code>END_PLAYBACK</code>).</span>
+              <span data-i18n="en"><strong>4. Closed skip catalog:</strong> strictly 4 categories (<code>intro</code>, <code>sponsor</code>, <code>self_promo</code>, <code>outro</code>) and 2 actions (<code>SKIP</code>, <code>END_PLAYBACK</code>).</span>
+            </li>
+          </ul>
+
+          <div class="code-card">
+            <div class="code-header">
+              <span>VOZZBOOK_METADATA_JSON · schema_version: "1.0" (baked)</span>
+              <button type="button" class="copy-btn" data-copy-target="schema-json-code">
+                <span data-i18n="es">Copiar JSON</span><span data-i18n="en">Copy JSON</span>
+              </button>
+            </div>
+            <pre id="schema-json-code">{
+  "schema_version": "1.0",
+  "timeline_mode": "baked",
+  "media": {
+    "source": "youtube",
+    "source_id": "8kiCDZc3rRQ",
+    "source_url": "https://www.youtube.com/watch?v=8kiCDZc3rRQ",
+    "title": "¿Evidencias Arqueológicas? - Hermes Trismegisto en la Arqueología",
+    "author": "Laura Egiptología",
+    "language": "es",
+    "duration_ms": 1040000,
+    "effective_duration_ms": 1040000
+  },
+  "chapters": [
+    {
+      "id": "ch_01",
+      "start_ms": 0,
+      "end_ms": 34000,
+      "title": "Introducción: ¿Quién fue Hermes Trismegisto?",
+      "subchapters": []
+    },
+    {
+      "id": "ch_02",
+      "start_ms": 34000,
+      "end_ms": 111000,
+      "title": "El mito esotérico y el origen egipcio del hermetismo",
+      "subchapters": [
+        { "id": "ch_02_01", "start_ms": 34000, "title": "La leyenda del 3000 a.C." },
+        { "id": "ch_02_02", "start_ms": 86000, "title": "Los manuscritos de Nag Hammadi" }
+      ]
+    }
+  ],
+  "skip_segments": []
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. LLM Prompt -->
+      <section id="order" class="section">
+        <div class="container">
+          <div class="section-intro">
+            <p class="eyebrow">
+              <span data-i18n="es">03 · Capa de Entrada LLM (order_version: "1.0")</span>
+              <span data-i18n="en">03 · LLM Ingestion Layer (order_version: "1.0")</span>
+            </p>
+            <h2>
+              <span data-i18n="es">Plantilla maestra para generar capítulos y cortes en un chat LLM</span>
+              <span data-i18n="en">Master prompt for generating chapters &amp; cuts via any LLM</span>
+            </h2>
+          </div>
+
+          <div class="code-card" data-i18n="es">
+            <div class="code-header">
+              <span>Plantilla Maestra (ES) · order_version: "1.0"</span>
+              <button type="button" class="copy-btn" data-copy-target="llm-prompt-es">Copiar plantilla</button>
+            </div>
+            <pre id="llm-prompt-es">Analiza el siguiente video/transcripción y genera UNA ÚNICA orden en formato JSON válido para importar en VozzBook Suite.
+
+REGLAS ESTRICTAS:
+1. Devuelve SOLO el bloque JSON (sin texto introductorio ni explicaciones).
+2. Usa siempre formato de tiempo "HH:MM:SS" en orden cronológico estricto.
+3. No incluyas milisegundos, duraciones calculadas ni IDs (la app los genera).
+4. En "chapters", agrupa por temas principales y usa "subchapters" solo si aporta claridad. No pongas "end" en capítulos.
+5. En "skip_segments", detecta intros irrelevantes, anuncios/infomerciales intermedios, autopromoción y bloques de cierre.
+6. Valores permitidos para "category": "intro", "sponsor", "self_promo", "outro".
+7. Valores permitidos para "default_action": "SKIP" o "END_PLAYBACK".
+8. Consolidación de cierre: Si al final del video hay bloques consecutivos a omitir (CTA, redes sociales, publicidad o despedida), fusiónalos en UN SOLO segmento con "category": "outro" y "default_action": "END_PLAYBACK".
+
+ESQUEMA DE SALIDA:
+{
+  "order_version": "1.0",
+  "source_url": "URL_DEL_VIDEO",
+  "media": {
+    "title": "Título limpio del audiolibro/ensayo",
+    "author": "Nombre del canal o autor",
+    "language": "es"
+  },
+  "chapters": [
+    {
+      "start": "00:00:00",
+      "title": "Título del capítulo",
+      "subchapters": [{ "start": "00:00:00", "title": "Título del subcapítulo" }]
+    }
+  ],
+  "skip_segments": [
+    {
+      "start": "00:00:00",
+      "end": "00:00:00",
+      "category": "self_promo",
+      "default_action": "SKIP",
+      "reason": "Breve descripción de lo que se omite"
+    }
+  ]
+}
+
+FUENTE A PROCESAR:
+[PEGAR AQUÍ URL, TRANSCRIPCIÓN O NOTAS DEL VIDEO]</pre>
+          </div>
+
+          <div class="code-card" data-i18n="en">
+            <div class="code-header">
+              <span>Master Prompt (EN) · order_version: "1.0"</span>
+              <button type="button" class="copy-btn" data-copy-target="llm-prompt-en">Copy prompt</button>
+            </div>
+            <pre id="llm-prompt-en">Analyze the following video/transcript and output ONE single valid JSON order ready to import into VozzBook Suite.
+
+STRICT RULES:
+1. Return ONLY the JSON block (no intro prose or explanations).
+2. Always use "HH:MM:SS" timestamps in strict chronological order.
+3. Do NOT include milliseconds, calculated durations, or IDs (the app generates them).
+4. In "chapters", group by main topics and use "subchapters" only when helpful. Do not put "end" on chapters.
+5. In "skip_segments", detect irrelevant intros, mid-roll sponsor reads, self-promotion, and closing CTAs.
+6. Allowed "category" values: "intro", "sponsor", "self_promo", "outro".
+7. Allowed "default_action" values: "SKIP" or "END_PLAYBACK".
+8. Closing consolidation: If multiple consecutive skip blocks appear at the end (CTAs, socials, ads, outro), merge them into ONE segment with "category": "outro" and "default_action": "END_PLAYBACK".
+
+OUTPUT SCHEMA:
+{
+  "order_version": "1.0",
+  "source_url": "VIDEO_URL",
+  "media": {
+    "title": "Clean audiobook or essay title",
+    "author": "Channel or author name",
+    "language": "en"
+  },
+  "chapters": [
+    {
+      "start": "00:00:00",
+      "title": "Chapter title",
+      "subchapters": [{ "start": "00:00:00", "title": "Subchapter title" }]
+    }
+  ],
+  "skip_segments": [
+    {
+      "start": "00:00:00",
+      "end": "00:00:00",
+      "category": "self_promo",
+      "default_action": "SKIP",
+      "reason": "Short description of skipped segment"
+    }
+  ]
+}
+
+SOURCE TO PROCESS:
+[PASTE VIDEO URL, TRANSCRIPT, OR NOTES HERE]</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. Interactive Formula Tester -->
+      <section id="baking" class="section">
+        <div class="container">
+          <div class="section-intro">
+            <p class="eyebrow">
+              <span data-i18n="es">04 · Semántica de recálculo (raw → baked)</span>
+              <span data-i18n="en">04 · Timeline Baking Semantics (raw → baked)</span>
+            </p>
+            <h2>
+              <span data-i18n="es">Probador interactivo de map_raw_to_baked(t_raw)</span>
+              <span data-i18n="en">Interactive map_raw_to_baked(t_raw) tester</span>
+            </h2>
+          </div>
+
+          <div class="tester-panel">
+            <div class="mono" style="font-size: 13px">
+              <strong>map_raw_to_baked(t_raw) = t_raw − Σ (min(t_raw, b_k) − a_k)</strong>
+            </div>
+            <input id="formula-raw-slider" class="tester-slider" type="range" min="0" max="1144000" step="1000" value="805000" aria-label="Raw timestamp slider" />
+            <div class="metric-strip">
+              <div class="metric-cell">
+                <span class="metric-label">t_raw</span>
+                <span id="formula-raw-out" class="metric-val tabular">00:13:25 (805,000 ms)</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-label">removed_before(t)</span>
+                <span id="formula-removed-out" class="metric-val warn tabular">-11 s</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-label">t_baked</span>
+                <span id="formula-baked-out" class="metric-val ok tabular">00:13:14 (794,000 ms)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. External Players -->
+      <section id="players" class="section">
+        <div class="container">
+          <div class="section-intro">
+            <p class="eyebrow">
+              <span data-i18n="es">05 · Guía para Reproductores Externos</span>
+              <span data-i18n="en">05 · External Audio Player Guide</span>
+            </p>
+            <h2>
+              <span data-i18n="es">Qué debe implementar cualquier reproductor Desktop, Android o de terceros</span>
+              <span data-i18n="en">What Desktop, Android, or third-party players should implement</span>
+            </h2>
+          </div>
+
+          <div class="grid-3" style="margin-bottom: 24px">
+            <article class="card">
+              <span class="step-num">TIER 1 · MATROSKA</span>
+              <h3><span data-i18n="es">Reproducción base</span><span data-i18n="en">Baseline playback</span></h3>
+              <p>
+                <span data-i18n="es">Decodifica <code>A_OPUS</code>, lee tags <code>TITLE</code>/<code>ARTIST</code>/<code>LANGUAGE</code>, extrae el adjunto <code>cover.jpg</code> y usa capítulos Matroska estándar.</span>
+                <span data-i18n="en">Decode <code>A_OPUS</code>, read <code>TITLE</code>/<code>ARTIST</code>/<code>LANGUAGE</code>, extract <code>cover.jpg</code> attachment, and use native Matroska chapters.</span>
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="step-num">TIER 2 · JSON v1.0</span>
+              <h3><span data-i18n="es">Experiencia VozzBook completa</span><span data-i18n="en">Full VozzBook experience</span></h3>
+              <p>
+                <span data-i18n="es">Parsea <code>VOZZBOOK_METADATA_JSON</code>, dibuja <code>chapters</code> + <code>subchapters</code> en milisegundos y guarda progreso sobre <code>id</code> estables.</span>
+                <span data-i18n="en">Parse <code>VOZZBOOK_METADATA_JSON</code>, render nested <code>subchapters[]</code> in integer ms, and key bookmarks to stable IDs.</span>
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="step-num">TIER 3 · RAW MODE</span>
+              <h3><span data-i18n="es">Opcional para archivos "raw"</span><span data-i18n="en">Optional "raw" skip engine</span></h3>
+              <p>
+                <span data-i18n="es">Si <code>timeline_mode === "raw"</code>, fusiona <code>skip_segments</code> por preferencia y dispara <code>SKIP</code>/<code>END_PLAYBACK</code> solo al cruzar <code>start_ms</code>.</span>
+                <span data-i18n="en">If <code>timeline_mode === "raw"</code>, merge active <code>skip_segments</code> and trigger <code>SKIP</code>/<code>END_PLAYBACK</code> only on forward playback crossing.</span>
+              </p>
+            </article>
+          </div>
+
+          <div class="code-card">
+            <div class="code-header">
+              <span>Inspect any exported .mka with ffprobe</span>
+              <button type="button" class="copy-btn" data-copy-target="ffprobe-cmd">
+                <span data-i18n="es">Copiar comando</span><span data-i18n="en">Copy command</span>
+              </button>
+            </div>
+            <pre id="ffprobe-cmd">ffprobe -v quiet -print_format json -show_format -show_streams -show_chapters audiobook.mka</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. Interactive Golden Fixtures Viewer -->
+      <section id="examples" class="section">
+        <div class="container">
+          <div class="section-intro">
+            <p class="eyebrow">
+              <span data-i18n="es">06 · Biblioteca de Referencia JSON y Guías</span>
+              <span data-i18n="en">06 · JSON Test Fixtures &amp; Player Docs</span>
+            </p>
+            <h2>
+              <span data-i18n="es">Casos dorados verificados de extremo a extremo</span>
+              <span data-i18n="en">Golden end-to-end reference fixtures</span>
+            </h2>
+          </div>
+
+          <div class="grid-2" style="margin-bottom: 16px">
+            <button type="button" class="fixture-btn active" data-fixture-id="order" data-fixture-path="contracts/examples/hermes-order-v1.json">
+              <div class="mono" style="font-size: 13px; font-weight: 600">hermes-order-v1.json</div>
+              <p>
+                <span data-i18n="es">Orden de ingesta (order_version: "1.0") en HH:MM:SS con 7 capítulos y 2 bloques de omisión.</span>
+                <span data-i18n="en">Ingestion order (order_version: "1.0") in HH:MM:SS with 7 chapters and 2 skip segments.</span>
+              </p>
+            </button>
+
+            <button type="button" class="fixture-btn" data-fixture-id="raw" data-fixture-path="contracts/examples/hermes-schema-raw-v1.json">
+              <div class="mono" style="font-size: 13px; font-weight: 600">hermes-schema-raw-v1.json</div>
+              <p>
+                <span data-i18n="es">Esquema compilado en estado "raw" (duration_ms: 1144000, effective_duration_ms: 1040000).</span>
+                <span data-i18n="en">Compiled schema in "raw" mode (duration_ms: 1144000, effective_duration_ms: 1040000).</span>
+              </p>
+            </button>
+
+            <button type="button" class="fixture-btn" data-fixture-id="baked" data-fixture-path="contracts/examples/hermes-schema-baked-v1.json">
+              <div class="mono" style="font-size: 13px; font-weight: 600">hermes-schema-baked-v1.json</div>
+              <p>
+                <span data-i18n="es">Esquema final tras recálculo físico "baked" (duration_ms: 1040000, skip_segments: []).</span>
+                <span data-i18n="en">Final schema after "baked" timeline recalculation (duration_ms: 1040000, skip_segments: []).</span>
+              </p>
+            </button>
+
+            <button type="button" class="fixture-btn" data-fixture-id="guide" data-fixture-path="contracts/mka-player-guide.md">
+              <div class="mono" style="font-size: 13px; font-weight: 600">mka-player-guide.md</div>
+              <p>
+                <span data-i18n="es">Guía práctica en inglés lista para equipos que integran reproductores Desktop, Android o terceros.</span>
+                <span data-i18n="en">Human-first English integration guide tailored for Desktop, Android, and third-party player teams.</span>
+              </p>
+            </button>
+          </div>
+
+          <div class="code-card">
+            <div class="code-header">
+              <span id="active-fixture-title">contracts/examples/hermes-order-v1.json</span>
+              <button type="button" class="copy-btn" data-copy-target="active-fixture-code">
+                <span data-i18n="es">Copiar</span><span data-i18n="en">Copy</span>
+              </button>
+            </div>
+            <pre id="active-fixture-code">{
+  "order_version": "1.0",
+  "source_url": "https://www.youtube.com/watch?v=8kiCDZc3rRQ",
+  "media": {
+    "title": "¿Evidencias Arqueológicas? - Hermes Trismegisto en la Arqueología",
+    "author": "Laura Egiptología",
+    "language": "es"
+  },
+  "chapters": [
+    { "start": "00:00:00", "title": "Introducción: ¿Quién fue Hermes Trismegisto?" },
+    { "start": "00:00:34", "title": "El mito esotérico y el origen egipcio del hermetismo" },
+    { "start": "00:13:25", "title": "Conclusiones históricas y lectura crítica" }
+  ],
+  "skip_segments": [
+    {
+      "start": "00:13:14",
+      "end": "00:13:25",
+      "category": "self_promo",
+      "default_action": "SKIP",
+      "reason": "Autopromoción breve sobre curso de gnosticismo"
+    },
+    {
+      "start": "00:17:31",
+      "end": "00:19:04",
+      "category": "outro",
+      "default_action": "END_PLAYBACK",
+      "reason": "Cierre consolidado CTA + Academia"
+    }
+  ]
+}</pre>
+          </div>
+
+          <!-- Hidden plain fixture sources for instant switching -->
+          <template id="fixture-src-order">{
+  "order_version": "1.0",
+  "source_url": "https://www.youtube.com/watch?v=8kiCDZc3rRQ",
+  "media": {
+    "title": "¿Evidencias Arqueológicas? - Hermes Trismegisto en la Arqueología",
+    "author": "Laura Egiptología",
+    "language": "es"
+  },
+  "chapters": [
+    { "start": "00:00:00", "title": "Introducción: ¿Quién fue Hermes Trismegisto?" },
+    { "start": "00:00:34", "title": "El mito esotérico y el origen egipcio del hermetismo" },
+    { "start": "00:13:25", "title": "Conclusiones históricas y lectura crítica" }
+  ],
+  "skip_segments": [
+    {
+      "start": "00:13:14",
+      "end": "00:13:25",
+      "category": "self_promo",
+      "default_action": "SKIP",
+      "reason": "Autopromoción breve sobre curso de gnosticismo"
+    },
+    {
+      "start": "00:17:31",
+      "end": "00:19:04",
+      "category": "outro",
+      "default_action": "END_PLAYBACK",
+      "reason": "Cierre consolidado CTA + Academia"
+    }
+  ]
+}</template>
+          <template id="fixture-src-raw">{
+  "schema_version": "1.0",
+  "timeline_mode": "raw",
+  "media": {
+    "source": "youtube",
+    "source_id": "8kiCDZc3rRQ",
+    "title": "¿Evidencias Arqueológicas? - Hermes Trismegisto",
+    "author": "Laura Egiptología",
+    "language": "es",
+    "duration_ms": 1144000,
+    "effective_duration_ms": 1040000
+  },
+  "chapters": [
+    { "id": "ch_01", "start_ms": 0, "end_ms": 34000, "title": "Introducción: ¿Quién fue Hermes Trismegisto?", "subchapters": [] },
+    { "id": "ch_05", "start_ms": 805000, "end_ms": 1144000, "title": "Conclusiones históricas y lectura crítica", "subchapters": [] }
+  ],
+  "skip_segments": [
+    { "id": "skip_01", "start_ms": 794000, "end_ms": 805000, "category": "self_promo", "default_action": "SKIP", "reason": "Autopromoción breve sobre curso de gnosticismo" },
+    { "id": "skip_02", "start_ms": 1051000, "end_ms": 1144000, "category": "outro", "default_action": "END_PLAYBACK", "reason": "Cierre consolidado CTA + Academia" }
+  ]
+}</template>
+          <template id="fixture-src-baked">{
+  "schema_version": "1.0",
+  "timeline_mode": "baked",
+  "media": {
+    "source": "youtube",
+    "source_id": "8kiCDZc3rRQ",
+    "title": "¿Evidencias Arqueológicas? - Hermes Trismegisto",
+    "author": "Laura Egiptología",
+    "language": "es",
+    "duration_ms": 1040000,
+    "effective_duration_ms": 1040000
+  },
+  "chapters": [
+    { "id": "ch_01", "start_ms": 0, "end_ms": 34000, "title": "Introducción: ¿Quién fue Hermes Trismegisto?", "subchapters": [] },
+    { "id": "ch_05", "start_ms": 794000, "end_ms": 1040000, "title": "Conclusiones históricas y lectura crítica", "subchapters": [] }
+  ],
+  "skip_segments": []
+}</template>
+          <template id="fixture-src-guide"># VozzBook .mka Player Integration Guide (v1.0)
+
+## 1. Container Discovery
+- Detect Matroska Audio (.mka) with A_OPUS track at 48 kHz.
+- Extract binary attachment cover.jpg or cover.webp (1000x1000 px).
+- Read standard global tags: TITLE, ARTIST, LANGUAGE.
+
+## 2. Rich Structure via VOZZBOOK_METADATA_JSON
+- Parse UTF-8 global tag VOZZBOOK_METADATA_JSON and validate schema_version === "1.0".
+- Key user bookmarks and playback resume points to stable chapter IDs (ch_01, ch_02_01).
+- Compute subchapter end bounds implicitly from the next sibling's start_ms or parent chapter.end_ms.
+
+## 3. Timeline Mode Handling
+- timeline_mode === "baked": Audio is already clean; ignore skip_segments.
+- timeline_mode === "raw": Merge overlapping active skip_segments; trigger SKIP or END_PLAYBACK only on forward playback crossing.</template>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong style="color: var(--text-primary)">VozzBook Suite</strong> ·
+          <span data-i18n="es">Especificación abierta .mka + JSON v1.0</span>
+          <span data-i18n="en">Open .mka + JSON v1.0 specification</span>
+        </div>
+        <div class="footer-links">
+          <a href="./index.html">
+            <span data-i18n="es">← Volver al inicio</span>
+            <span data-i18n="en">← Back to home</span>
+          </a>
+          <a href="https://github.com/seargentpepper/VozzBook" target="_blank" rel="noopener noreferrer">
+            GitHub · seargentpepper/VozzBook
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./site.js"></script>
+  </body>
+</html>

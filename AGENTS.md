@@ -44,6 +44,7 @@ Todo agente debe cargar y obedecer las skills aplicables antes de actuar:
 | **SDD + TDD** | [`skills/Spec-Driven Development (SDD).md`](skills/Spec-Driven%20Development%20(SDD).md) | Obligatoria antes de escribir o modificar código (`spec.md` → `plan.md` → `tasks.md` → TDD). |
 | **Política de Builds** | [`skills/Build-and-Release-Policy.md`](skills/Build-and-Release-Policy.md) | Siempre activa. Prohíbe builds finales e instaladores locales (**GitHub-Only Builds**). |
 | **Diseño UI** | [`skills/UI-Skills.md`](skills/UI-Skills.md) | Obligatoria antes de diseñar o implementar cualquier pantalla/componente React de Studio. |
+| **Páginas Web Planas** | [`skills/Static-Web-Pages-Policy.md`](skills/Static-Web-Pages-Policy.md) | Obligatoria para toda página web pública en `docs/` (HTML/CSS/JS planos editables a mano, sin bundler). |
 | **README Profesional** | [`skills/readme-skills.md`](skills/readme-skills.md) | Al redactar o actualizar `README.md` cuando exista código funcional. |
 
 ---
