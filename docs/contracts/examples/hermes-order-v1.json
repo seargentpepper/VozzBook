@@ -1,0 +1,136 @@
+{
+  "order_version": "1.0",
+  "source_url": "https://www.youtube.com/watch?v=8kiCDZc3rRQ",
+  "media": {
+    "title": "¿Evidencias Arqueológicas? - Hermes Trismegisto en la Arqueología",
+    "author": "Laura Egiptología",
+    "language": "es"
+  },
+  "chapters": [
+    {
+      "start": "00:00:00",
+      "title": "Introducción: ¿Quién fue Hermes Trismegisto?",
+      "subchapters": []
+    },
+    {
+      "start": "00:00:34",
+      "title": "El mito esotérico y el origen egipcio del hermetismo",
+      "subchapters": [
+        {
+          "start": "00:00:34",
+          "title": "La leyenda del 3000 a.C. y el significado de Hermes Trismegisto"
+        },
+        {
+          "start": "00:01:26",
+          "title": "Los manuscritos de Nag Hammadi y el origen faraónico"
+        }
+      ]
+    },
+    {
+      "start": "00:01:51",
+      "title": "Sincretismo greco-egipcio en la época ptolemaica",
+      "subchapters": [
+        {
+          "start": "00:01:51",
+          "title": "La dinastía ptolemaica: de Ptolomeo I a Cleopatra VII"
+        },
+        {
+          "start": "00:03:22",
+          "title": "La Interpretatio Graeca en la religión egipcia"
+        }
+      ]
+    },
+    {
+      "start": "00:03:56",
+      "title": "Relación etimológica y mitológica con el dios Thot",
+      "subchapters": [
+        {
+          "start": "00:03:56",
+          "title": "Origen del epíteto 'Trismegisto' (el tres veces grande)"
+        },
+        {
+          "start": "00:04:31",
+          "title": "Por qué los griegos asociaron a Hermes con Thot"
+        },
+        {
+          "start": "00:05:37",
+          "title": "Atributos de Thot: escribas, luna, tiempo y matemáticas"
+        }
+      ]
+    },
+    {
+      "start": "00:06:31",
+      "title": "Magia, alquimia y el mito del Libro de Thot",
+      "subchapters": [
+        {
+          "start": "00:06:31",
+          "title": "Hermes como alquimista y sacerdote mago"
+        },
+        {
+          "start": "00:07:18",
+          "title": "El gobierno de los dioses, la escritura y el Ojo de Horus"
+        },
+        {
+          "start": "00:08:19",
+          "title": "El cuento demótico de Setne Khamwas y el Libro de Thot"
+        }
+      ]
+    },
+    {
+      "start": "00:10:32",
+      "title": "Fuentes textuales del hermetismo",
+      "subchapters": [
+        {
+          "start": "00:10:32",
+          "title": "El Libro de Thot (papiros del siglo II)"
+        },
+        {
+          "start": "00:11:43",
+          "title": "El Corpus Hermeticum: diálogos con Tat y Asclepio"
+        },
+        {
+          "start": "00:13:25",
+          "title": "Origen de los documentos herméticos bajo Ptolomeo I"
+        },
+        {
+          "start": "00:13:49",
+          "title": "Asclepio y su contraparte histórica egipcia: Imhotep"
+        }
+      ]
+    },
+    {
+      "start": "00:15:06",
+      "title": "La Tabla Esmeralda (Tabula Smaragdina)",
+      "subchapters": [
+        {
+          "start": "00:15:06",
+          "title": "Ausencia de evidencia arqueológica física"
+        },
+        {
+          "start": "00:15:42",
+          "title": "Origen medieval árabe y la atribución de autoría"
+        },
+        {
+          "start": "00:17:06",
+          "title": "Llegada a Occidente y la traducción de Isaac Newton"
+        }
+      ]
+    }
+  ],
+  "skip_segments": [
+    {
+      "start": "00:13:14",
+      "end": "00:13:25",
+      "category": "self_promo",
+      "default_action": "SKIP",
+      "reason": "Autopromoción breve mencionando otros videos del canal sobre gnosticismo."
+    },
+    {
+      "start": "00:17:31",
+      "end": "00:19:04",
+      "category": "outro",
+      "default_action": "END_PLAYBACK",
+      "reason": "Cierre consolidado: llamada a la acción, publicidad de la Academia de Egiptología online, redes sociales y despedida."
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.0",
+  "timeline_mode": "raw",
+  "media": {
+    "source": "youtube",
+    "source_id": "8kiCDZc3rRQ",
+    "source_url": "https://www.youtube.com/watch?v=8kiCDZc3rRQ",
+    "title": "¿Evidencias Arqueológicas? - Hermes Trismegisto en la Arqueología",
+    "author": "Laura Egiptología",
+    "language": "es",
+    "duration_ms": 1144000,
+    "effective_duration_ms": 1040000
+  },
+  "chapters": [
+    {
+      "id": "ch_01",
+      "start_ms": 0,
+      "end_ms": 34000,
+      "title": "Introducción: ¿Quién fue Hermes Trismegisto?",
+      "subchapters": []
+    },
+    {
+      "id": "ch_02",
+      "start_ms": 34000,
+      "end_ms": 111000,
+      "title": "El mito esotérico y el origen egipcio del hermetismo",
+      "subchapters": [
+        {
+          "id": "ch_02_01",
+          "start_ms": 34000,
+          "title": "La leyenda del 3000 a.C. y el significado de Hermes Trismegisto"
+        },
+        {
+          "id": "ch_02_02",
+          "start_ms": 86000,
+          "title": "Los manuscritos de Nag Hammadi y el origen faraónico"
+        }
+      ]
+    },
+    {
+      "id": "ch_03",
+      "start_ms": 111000,
+      "end_ms": 236000,
+      "title": "Sincretismo greco-egipcio en la época ptolemaica",
+      "subchapters": [
+        {
+          "id": "ch_03_01",
+          "start_ms": 111000,
+          "title": "La dinastía ptolemaica: de Ptolomeo I a Cleopatra VII"
+        },
+        {
+          "id": "ch_03_02",
+          "start_ms": 202000,
+          "title": "La Interpretatio Graeca en la religión egipcia"
+        }
+      ]
+    },
+    {
+      "id": "ch_04",
+      "start_ms": 236000,
+      "end_ms": 391000,
+      "title": "Relación etimológica y mitológica con el dios Thot",
+      "subchapters": [
+        {
+          "id": "ch_04_01",
+          "start_ms": 236000,
+          "title": "Origen del epíteto 'Trismegisto' (el tres veces grande)"
+        },
+        {
+          "id": "ch_04_02",
+          "start_ms": 271000,
+          "title": "Por qué los griegos asociaron a Hermes con Thot"
+        },
+        {
+          "id": "ch_04_03",
+          "start_ms": 337000,
+          "title": "Atributos de Thot: escribas, luna, tiempo y matemáticas"
+        }
+      ]
+    },
+    {
+      "id": "ch_05",
+      "start_ms": 391000,
+      "end_ms": 632000,
+      "title": "Magia, alquimia y el mito del Libro de Thot",
+      "subchapters": [
+        {
+          "id": "ch_05_01",
+          "start_ms": 391000,
+          "title": "Hermes como alquimista y sacerdote mago"
+        },
+        {
+          "id": "ch_05_02",
+          "start_ms": 438000,
+          "title": "El gobierno de los dioses, la escritura y el Ojo de Horus"
+        },
+        {
+          "id": "ch_05_03",
+          "start_ms": 499000,
+          "title": "El cuento demótico de Setne Khamwas y el Libro de Thot"
+        }
+      ]
+    },
+    {
+      "id": "ch_06",
+      "start_ms": 632000,
+      "end_ms": 906000,
+      "title": "Fuentes textuales del hermetismo",
+      "subchapters": [
+        {
+          "id": "ch_06_01",
+          "start_ms": 632000,
+          "title": "El Libro de Thot (papiros del siglo II)"
+        },
+        {
+          "id": "ch_06_02",
+          "start_ms": 703000,
+          "title": "El Corpus Hermeticum: diálogos con Tat y Asclepio"
+        },
+        {
+          "id": "ch_06_03",
+          "start_ms": 805000,
+          "title": "Origen de los documentos herméticos bajo Ptolomeo I"
+        },
+        {
+          "id": "ch_06_04",
+          "start_ms": 829000,
+          "title": "Asclepio y su contraparte histórica egipcia: Imhotep"
+        }
+      ]
+    },
+    {
+      "id": "ch_07",
+      "start_ms": 906000,
+      "end_ms": 1051000,
+      "title": "La Tabla Esmeralda (Tabula Smaragdina)",
+      "subchapters": [
+        {
+          "id": "ch_07_01",
+          "start_ms": 906000,
+          "title": "Ausencia de evidencia arqueológica física"
+        },
+        {
+          "id": "ch_07_02",
+          "start_ms": 942000,
+          "title": "Origen medieval árabe y la atribución de autoría"
+        },
+        {
+          "id": "ch_07_03",
+          "start_ms": 1026000,
+          "title": "Llegada a Occidente y la traducción de Isaac Newton"
+        }
+      ]
+    }
+  ],
+  "skip_segments": [
+    {
+      "id": "skip_01",
+      "start_ms": 794000,
+      "end_ms": 805000,
+      "category": "self_promo",
+      "default_action": "SKIP",
+      "reason": "Autopromoción breve mencionando otros videos del canal sobre gnosticismo."
+    },
+    {
+      "id": "skip_02",
+      "start_ms": 1051000,
+      "end_ms": 1144000,
+      "category": "outro",
+      "default_action": "END_PLAYBACK",
+      "reason": "Cierre consolidado: llamada a la acción, publicidad de la Academia de Egiptología online, redes sociales y despedida."
+    }
+  ]
+}

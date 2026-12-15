@@ -1,0 +1,23 @@
+# Dependencias y compilaciones locales
+node_modules/
+dist/
+target/
+src-tauri/target/
+*.log
+
+# Motores multimedia externos independientes (no rastrear binarios)
+engines/
+*.exe
+*.msi
+*.dmg
+*.AppImage
+*.deb
+*.rpm
+
+# Caché de proyectos y archivos multimedia temporales
+.cache/
+*.mka
+*.opus
+*.webm
+*.m4a
+*.part
