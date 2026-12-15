@@ -419,8 +419,12 @@ export function App() {
   };
 
   const handleDownloadEngines = async () => {
+    if (!/Windows/i.test(navigator.userAgent)) {
+      showToast(t('engines.windowsOnly'));
+      return;
+    }
     if (!tauriAvailable) {
-      showToast('La descarga automática de motores requiere ejecutar la app Tauri.');
+      showToast(t('engines.requiresTauri'));
       return;
     }
     setIsDownloadingEngines(true);
@@ -429,7 +433,7 @@ export function App() {
       const report = await ipcClient.downloadEngines(true);
       setEngines(mapEngineHealthReport(report));
       setResolvedEnginesDir(report.resolved_engines_dir);
-      showToast('Motores descargados, verificados (SHA-256) y actualizados.');
+      showToast(t('toast.enginesUpdated'));
     } catch (err) {
       showToast(formatIpcError(err));
     } finally {

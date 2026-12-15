@@ -76,6 +76,7 @@ export function EnginesDialog({
   if (!open) return null;
 
   const missingCount = engines.filter((e) => !e.available).length;
+  const supportsWindowsAutoDownload = /Windows/i.test(navigator.userAgent);
 
   return (
     <div
@@ -200,10 +201,14 @@ export function EnginesDialog({
               <code className="font-mono">{resolvedEnginesDir || 'engines/'}</code> →{' '}
               <code className="font-mono">PATH</code>.
             </p>
+            <p className="text-[12px] text-[#8A8982]">{t('engines.checksumNotice')}</p>
           </div>
         </div>
 
         <div className="px-5 py-3.5 bg-[#F7F7F5] dark:bg-[#141413] border-t border-[#E6E5E0] dark:border-[#2B2B27] flex flex-wrap items-center justify-between gap-3">
+          {!supportsWindowsAutoDownload && (
+            <p className="w-full text-[12px] text-[#8A8982]">{t('engines.windowsOnly')}</p>
+          )}
           <button
             type="button"
             data-ipc="open_engines_folder"
@@ -219,8 +224,12 @@ export function EnginesDialog({
               type="button"
               data-ipc="download_engines"
               onClick={onDownloadEngines}
-              disabled={isDownloadingEngines || isRescanning}
-              title="Descarga yt-dlp, ffmpeg y ffprobe desde releases oficiales con verificación SHA-256"
+              disabled={!supportsWindowsAutoDownload || isDownloadingEngines || isRescanning}
+              title={
+                supportsWindowsAutoDownload
+                  ? t('engines.downloadHelp')
+                  : t('engines.windowsOnly')
+              }
               className={`h-9 px-3.5 inline-flex items-center gap-1.5 text-[12.5px] font-semibold rounded-[8px] transition-colors whitespace-nowrap disabled:opacity-50 ${
                 engines.some((e) => !e.available)
                   ? 'text-white bg-[#15803D] hover:bg-[#166534]'
@@ -236,9 +245,11 @@ export function EnginesDialog({
                 <>
                   <Download className="w-3.5 h-3.5" strokeWidth={1.75} />
                   <span>
-                    {engines.some((e) => !e.available)
-                      ? t('engines.download')
-                      : t('engines.update')}
+                    {!supportsWindowsAutoDownload
+                      ? t('engines.windowsOnlyButton')
+                      : engines.some((e) => !e.available)
+                        ? t('engines.download')
+                        : t('engines.update')}
                   </span>
                 </>
               )}
