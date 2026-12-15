@@ -6,7 +6,7 @@ src-tauri/target/
 *.log
 
 # Motores multimedia externos independientes (no rastrear binarios)
-engines/
+/engines/
 scripts/
 *.exe
 *.msi
