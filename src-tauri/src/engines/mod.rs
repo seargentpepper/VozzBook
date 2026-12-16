@@ -295,7 +295,7 @@ fn download_engines_to_dir(target_dir: &Path, force: bool) -> Result<(), AppErro
         return Ok(());
     }
 
-    let temp_dir = TemporaryDownloadDir::create(&target_dir)?;
+    let mut temp_dir = TemporaryDownloadDir::create(&target_dir)?;
     let download_result = (|| -> Result<(), AppError> {
         let yt_asset = "yt-dlp.exe";
         let ffmpeg_archive = "ffmpeg-master-latest-win64-lgpl.zip";
